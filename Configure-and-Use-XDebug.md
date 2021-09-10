@@ -1,6 +1,6 @@
 ## Using XDebug with cc-docker and Virtual Studio Code (VSCode)
 
-The `php-fpm` container is equipped and built with [XDebug](https://xdebug.org/) (Version 3.0.4), which allows step debugging using a supported IDE or editor. In this Wiki, we will use [VSCode](https://code.visualstudio.com/).
+The `cc-php` container is equipped and built with [XDebug](https://xdebug.org/) (Version 3.0.4), which allows step debugging using a supported IDE or editor. In this Wiki, we will use [VSCode](https://code.visualstudio.com/).
 
 ## Configuration in cc-docker
 
