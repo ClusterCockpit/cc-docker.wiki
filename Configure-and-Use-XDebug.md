@@ -1,11 +1,13 @@
 ## Using XDebug with cc-docker and Virtual Studio Code (VSCode)
 
-The `cc-php` container is equipped and built with [XDebug](https://xdebug.org/) (Version 3.0.4), which allows step debugging using a supported IDE or editor. In this Wiki, we will use [VSCode](https://code.visualstudio.com/).
+The `cc-php` container can be built with [XDebug](https://xdebug.org/) (Version 3.0.4), which allows step debugging using a supported IDE or editor. In this Wiki, we will use [VSCode](https://code.visualstudio.com/).
 
 ## Configuration in cc-docker
 
 ### Prerequisites
-Only one variable has to be determined: `PHP_XDEBUG_CLIENT_HOST` configured via `.env`.
+Activate the install of XDebug within the `cc-php` container by setting `PHP_XDEBUG_INIT` to `true` within the `.env` file.
+
+The second prerequisite is to determine the hosts IP address for XDebug to communicate successfully.
 
 * MAC, Windows: Use `host.internal.docker` (Resolves host IP from within docker automatically).
 * Linux: Check output of `ifconfig`, then use IP displayed on adapter `docker0` (e.g. `inet X.X.X.X`).
@@ -15,8 +17,9 @@ Note: Other adapters' IP addresses also work, as long as they describe the host 
 Should Xdebug not connect to your IDE correctly, try using `docker0`'s IP also on MAC/Windows.
 
 ### Settings (Docker on localhost)
-Variable options are configured via `\.env` in the `PHP` section.
+XDebug options are configured via `\.env` in the `PHP` section.
 
+* `PHP_XDEBUG_INIT`; Default value: `false`
 * `PHP_XDEBUG_MODE`; Default value: `debug,develop`
 * `PHP_XDEBUG_CLIENT_PORT`; Default value: `9003` (For XDebug Version 3 and up)
 * `PHP_XDEBUG_CLIENT_HOST`; Default value: `host.docker.internal` (MAC and Windows only, for Linux see above)
